@@ -23,16 +23,16 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: 20
           cache: 'npm'
 
       - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@7b7640cd522256874d82612cc5203300a6c42a30 # stable
 
       - name: Install Linux Dependencies
         if: matrix.platform == 'ubuntu-22.04'
@@ -44,7 +44,7 @@ jobs:
         run: npm ci || npm install
 
       - name: Build Tauri Desktop Application
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@b7f0fbeae5ebcaab5869a19c7f12e8bc9f3bbce3 # v0.5.15
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
