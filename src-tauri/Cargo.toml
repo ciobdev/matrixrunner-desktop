@@ -1,0 +1,23 @@
+[package]
+name = "matrixrunner-desktop"
+version = "1.0.0"
+description = "MatrixRunner Desktop Companion Agent"
+authors = ["Ciobanu Robert Valentino <contact@thrivesolution.ro>"]
+edition = "2021"
+
+[lib]
+name = "matrixrunner_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = ["tray-icon"] }
+tauri-plugin-shell = "2.0.0"
+tauri-plugin-process = "2.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.38", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+bollard = "0.16" # Async Docker API Client for Rust
