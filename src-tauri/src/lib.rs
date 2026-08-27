@@ -22,7 +22,7 @@ pub struct ContainerInfo {
 
 /// Query local Docker Daemon via CLI / socket
 #[tauri::command]
-pub fn check_docker_status() -> DockerStatus {
+fn check_docker_status() -> DockerStatus {
     let output = Command::new("docker")
         .args(["info", "--format", "{{.ServerVersion}}|{{.OSType}}|{{.ContainersRunning}}"])
         .output();
@@ -31,7 +31,7 @@ pub fn check_docker_status() -> DockerStatus {
         Ok(out) if out.status.success() => {
             let info_str = String::from_utf8_lossy(&out.stdout).trim().to_string();
             let parts: Vec<&str> = info_str.split('|').collect();
-            let version = parts.get(0).unwrap_or(&"Unknown").to_string();
+            let version = parts.first().unwrap_or(&"Unknown").to_string();
             let server_os = parts.get(1).unwrap_or(&"linux").to_string();
             let containers_count = parts.get(2).and_then(|s| s.parse::<usize>().ok()).unwrap_or(0);
 
@@ -65,7 +65,7 @@ pub fn check_docker_status() -> DockerStatus {
 
 /// List running Matrix containers on localhost
 #[tauri::command]
-pub fn get_running_matrix_containers() -> Vec<ContainerInfo> {
+fn get_running_matrix_containers() -> Vec<ContainerInfo> {
     let output = Command::new("docker")
         .args(["ps", "--format", "{{.ID}}|{{.Names}}|{{.Status}}|{{.Image}}|{{.Ports}}"])
         .output();
