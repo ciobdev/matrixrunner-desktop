@@ -39,9 +39,6 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser"
-      },
-      "wix": {
-        "installMode": "currentUser"
       }
     }
   }
