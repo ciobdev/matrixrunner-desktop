@@ -53,7 +53,12 @@ jobs:
       - name: Install cargo-tauri Binary
         run: cargo binstall tauri-cli --version "^2.0.0" --no-confirm
 
-      - name: Build Tauri Desktop Application
+      - name: Build Tauri Desktop Application (Pull Request)
+        if: github.event_name == 'pull_request'
+        run: cargo tauri build
+
+      - name: Build & Publish Release (Merge to Main)
+        if: github.event_name != 'pull_request'
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -61,6 +66,6 @@ jobs:
           tagName: v__VERSION__
           releaseName: 'MatrixRunner Desktop v__VERSION__'
           releaseBody: 'Cross-platform native companion agent for MatrixRunner local Docker sandboxes.'
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
