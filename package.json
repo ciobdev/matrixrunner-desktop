@@ -11,29 +11,19 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@tauri-apps/api": "2.0.0",
-    "@tauri-apps/plugin-process": "2.0.0",
-    "@tauri-apps/plugin-shell": "2.0.0",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-process": "^2.0.0",
+    "@tauri-apps/plugin-shell": "^2.0.0",
     "lucide-react": "^0.453.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.0.0",
+    "@tauri-apps/cli": "^2.0.0",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "vite": "^5.4.10"
-  },
-  "optionalDependencies": {
-    "@tauri-apps/cli-darwin-arm64": "2.0.0",
-    "@tauri-apps/cli-darwin-x64": "2.0.0",
-    "@tauri-apps/cli-linux-x64-gnu": "2.0.0",
-    "@tauri-apps/cli-win32-x64-msvc": "2.0.0",
-    "@rollup/rollup-darwin-arm64": "^4.24.0",
-    "@rollup/rollup-darwin-x64": "^4.24.0",
-    "@rollup/rollup-linux-x64-gnu": "^4.24.0",
-    "@rollup/rollup-win32-x64-msvc": "^4.24.0"
   }
 }
